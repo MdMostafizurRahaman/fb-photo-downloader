@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Post Photo Downloader",
+  "version": "1.0.0",
+  "description": "Save the photos of one Facebook post you can view, as ZIP or PDF.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.fbcdn.net/*"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "action": {
+    "default_title": "Post Photo Downloader"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "js": [
+        "lib.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
